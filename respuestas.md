@@ -1,7 +1,8 @@
 # Deber 5 — Reflexión
 
-> Borrador de apoyo: leer y adaptar con palabras propias antes de entregar.
-> La Parte 3 y su captura real todavía deben completarse en una conversación nueva.
+> Texto de apoyo: leer y adaptar con palabras propias antes de entregar.
+> Investigación de la Parte 3 completada el 13 de diciembre de 2026 en una conversación nueva.
+> Se conserva la captura real aportada por el usuario y la traza textual de las llamadas.
 
 ## 1. Arquitectura
 
@@ -15,16 +16,58 @@ ejecuta Python por sí mismo.
 
 ## 2. Evidencia
 
-El conjunto del ejercicio muestra en INC-003 cuatro fallos seguidos de un acceso
-exitoso, con el mismo usuario y la misma IP. Merece investigar si hubo intentos
-de adivinar una contraseña. Los registros no identifican a la persona que usó
-la cuenta ni demuestran que el acceso fuera no autorizado: también podría ser
-un usuario legítimo que finalmente ingresó la contraseña correcta. Una alerta
-de nivel alto prioriza una revisión; no certifica una intrusión.
+La evidencia de esta sección procede exclusivamente de las llamadas reales del
+agente a `listar_casos` y `consultar_eventos`, antes de revisar este documento o
+README.md. No se consultaron archivos de eventos, implementación, pruebas ni
+resultados anteriores para investigar los casos.
 
-Esta explicación se basa en el conjunto conocido durante la implementación.
-Para acreditar la Parte 3, el agente de la conversación nueva debe obtener y
-justificar su respuesta usando exclusivamente los resultados de las tools.
+| Caso | Sistema | Usuario | IP | Eventos devueltos por consultar_eventos |
+| --- | --- | --- | --- | --- |
+| INC-001 | portal_acceso | ana | 198.51.100.10 | 08:41 LOGIN_FAILED; 08:42 LOGIN_SUCCESS |
+| INC-002 | portal_acceso | admin | 203.0.113.25 | LOGIN_FAILED a las 02:10, 02:11, 02:12, 02:13, 02:14 y 02:15 |
+| INC-003 | panel_administracion | admin | 192.0.2.50 | LOGIN_FAILED a las 03:00, 03:01, 03:02 y 03:03; LOGIN_SUCCESS a las 03:04 |
+
+INC-001 muestra un fallo y un acceso exitoso; por sí solos no prueban un ataque.
+INC-002 muestra seis fallos consecutivos y merece revisión por intentos repetidos,
+sin evidencia de un acceso exitoso en los eventos devueltos. INC-003 presenta
+cuatro fallos y un acceso exitoso con el mismo usuario e IP. Se registró una
+alerta alta para priorizar la revisión del acceso a la cuenta administrativa.
+Los eventos no identifican a la persona ni prueban que el acceso fuera no
+autorizado; no se afirmó una intrusión confirmada.
+
+### Traza de las llamadas reales, en orden
+
+Los nombres MCP descubiertos fueron `mcp__mcp_detective__listar_casos`,
+`mcp__mcp_detective__consultar_eventos` y `mcp__mcp_detective__registrar_alerta`.
+La conversación conserva los argumentos y las respuestas completas del servidor.
+
+1. `listar_casos({})`: devolvió INC-001 / portal_acceso / 2 eventos,
+   INC-002 / portal_acceso / 6 eventos e INC-003 / panel_administracion / 5 eventos;
+   `isError: false`.
+2. `consultar_eventos({"caso_id":"INC-001"})`: devolvió los dos eventos de
+   INC-001 transcritos en la tabla; `isError: false`.
+3. `consultar_eventos({"caso_id":"INC-002"})`: devolvió los seis eventos de
+   INC-002 transcritos en la tabla; `isError: false`.
+4. `consultar_eventos({"caso_id":"INC-003"})`: devolvió los cinco eventos de
+   INC-003 transcritos en la tabla; `isError: false`.
+5. `registrar_alerta` con los argumentos exactos siguientes:
+
+   ```json
+   {
+     "caso_id": "INC-003",
+     "nivel": "alto",
+     "motivo": "En panel_administracion, el usuario admin desde la IP 192.0.2.50 registra cuatro LOGIN_FAILED consecutivos a las 03:00, 03:01, 03:02 y 03:03, seguidos de LOGIN_SUCCESS a las 03:04. Se asigna nivel alto para priorizar la revision del acceso exitoso a una cuenta administrativa tras fallos repetidos. El patron es sospechoso, pero estos eventos no demuestran por si solos una intrusion ni que el acceso fuera no autorizado."
+   }
+   ```
+
+   El servidor devolvió ese mismo caso, nivel y motivo, y `"estado": "registrada"`;
+   `isError: false`.
+6. `consultar_eventos({"caso_id":"INC-999"})`: devolvió `isError: true` y el
+   texto exacto `Error executing tool consultar_eventos: El caso 'INC-999' no existe.`
+   No devolvió eventos y no se inventaron registros para ese identificador.
+
+La alerta se confirmó en memoria del proceso del servidor. Esta comprobación no
+implica persistencia al reiniciar ni un archivo de alertas.
 
 ## 3. Validación y seguridad
 
@@ -52,9 +95,17 @@ El servidor también quedó registrado en Codex; `codex mcp get mcp-detective`
 confirmó que está habilitado por stdio con las rutas del entorno y del servidor.
 Ver la configuración no equivale a demostrar que el agente invocó las tools.
 
-**Pendiente:** acreditar la conexión del agente en la conversación nueva con
-las llamadas reales y guardar `evidencias/agente_tools.png`. Lo anterior comprueba
-el servidor, pero todavía no acredita el razonamiento ni las llamadas de la Parte 3.
+**Parte 3 investigada:** las seis llamadas anteriores se realizaron desde el
+agente en la conversación nueva, con resultados reales del servidor. La evidencia
+de eventos se obtuvo antes de leer README.md y respuestas.md.
+
+**Captura conservada:** `evidencias/agente_tools.png` es la imagen real aportada
+por el usuario y subida a la rama `deber5`. Muestra los resultados de listar
+casos, sin el nombre de la herramienta ni sus argumentos visibles. El usuario
+indicó continuar con esa captura. No se generó ni recreó una imagen para
+completarla. `evidencias/traza_parte3.json` conserva adicionalmente la
+transcripción de las seis llamadas con argumentos y resultados; no sustituye
+el requisito visual del enunciado.
 
 ## Instrucciones breves
 

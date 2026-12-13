@@ -11,6 +11,9 @@
 - `verificacion_mcp.json` y `.txt`: llamadas y resultados del cliente MCP de
   pruebas, D1–D7 y proceso nuevo. Son comprobaciones sin LLM de la Parte 2.
 
-**Falta `agente_tools.png`:** debe capturarse en una conversación nueva del agente,
-con sus llamadas reales, argumentos y resultados. No se creó una imagen ficticia
-ni se presentó una prueba sin LLM como si fuera esa evidencia.
+- `agente_tools.png`: captura real aportada por el usuario, conservada sin
+  modificar. Muestra los resultados del listado; no incluye el nombre de la
+  herramienta ni sus argumentos. El usuario autorizó continuar con ella.
+- `traza_parte3.json`: transcripción de las seis llamadas reales del agente
+  en la conversación nueva, incluidos el registro de la alerta y el error
+  de INC-999. Complementa la evidencia; no sustituye una captura de interfaz.

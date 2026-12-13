@@ -73,9 +73,12 @@ codex mcp add mcp-detective -- "C:\Users\Leandro\Desktop\Deber5\.venv\Scripts\py
 codex mcp get mcp-detective
 ```
 
-En este equipo ya se ejecutó el registro y `codex mcp get mcp-detective` confirmó
-`enabled: true`, transporte stdio y ambas rutas correctas. La conversación actual
-no sirve para acreditar la Parte 3 porque ya conoce los datos de implementación.
+El servidor está registrado por stdio. El 13 de diciembre de 2026 se realizó
+la investigación de la Parte 3 en una conversación nueva de Codex, sin leer antes
+los archivos de implementación, eventos, pruebas ni respuestas. El agente descubrió
+las tres herramientas y obtuvo toda la evidencia de eventos mediante llamadas
+reales a `listar_casos` y `consultar_eventos`. La traza con nombres, argumentos y
+resultados permanece visible en esa conversación; el detalle está en `respuestas.md`.
 
 En Codex Desktop también se puede añadir un servidor MCP por stdio desde su
 configuración, con esos mismos valores de command y args. Después abrir una
@@ -97,10 +100,10 @@ se comprobó por el protocolo y sigue la [documentación oficial sobre errores](
 
 ## Estado de la entrega
 
-- [Pull request #1 de deber5 hacia main](https://github.com/neanoxd/deber5/pull/1), en borrador.
+- [Pull request #1 de deber5 hacia main](https://github.com/neanoxd/deber5/pull/1).
 - Implementación: lista, exactamente tres tools, datos del enunciado y memoria local.
 - Pytest: 19 pruebas pasan; dependencias verificadas con `pip check`.
 - Inspector: D1–D7 ejecutados y reinicio comprobado; capturas en `evidencias/`.
-- Parte 3: pendiente de realizar en una conversación nueva y guardar su captura.
-- Reflexión: borrador en `respuestas.md`, para leer y adaptar con palabras propias.
-- No entregar hasta completar la Parte 3 y actualizar el estado de la evidencia.
+- Parte 3: llamadas reales completadas en una conversación nueva; alerta alta de INC-003 registrada y error de INC-999 recibido. Se conserva la captura aportada por el usuario en `evidencias/agente_tools.png` y la traza textual en `evidencias/traza_parte3.json`.
+- Reflexión: `respuestas.md` incluye arquitectura, evidencia y validación; leer y adaptar con palabras propias.
+- La captura aportada muestra los resultados del listado, pero no incluye el nombre de la herramienta ni sus argumentos. Se conserva tal como fue suministrada, por indicación del usuario; la transcripción JSON complementa la evidencia y no sustituye la captura exigida por el enunciado.
