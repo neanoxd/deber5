@@ -97,6 +97,7 @@ se comprobó por el protocolo y sigue la [documentación oficial sobre errores](
 
 ## Estado de la entrega
 
+- [Pull request #1 de deber5 hacia main](https://github.com/neanoxd/deber5/pull/1), en borrador.
 - Implementación: lista, exactamente tres tools, datos del enunciado y memoria local.
 - Pytest: 19 pruebas pasan; dependencias verificadas con `pip check`.
 - Inspector: D1–D7 ejecutados y reinicio comprobado; capturas en `evidencias/`.
